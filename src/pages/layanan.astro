@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ServiceList from "../components/ServiceList.astro";
+import ProblemNavigator from "../components/ProblemNavigator.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { seo } from "../data/site";
+---
+
+<Layout title={seo.servicesTitle} description={seo.servicesDescription}>
+  <!-- Hero -->
+  <section class="py-16 lg:py-24 animate-fade-in">
+    <div class="editorial-container">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-8 h-[1px] bg-charcoal/20"></div>
+        <span class="text-sm tracking-widest text-warm-gray uppercase"
+          >Layanan</span
+        >
+      </div>
+
+      <h1
+        class="font-heading text-4xl md:text-5xl lg:text-6xl font-medium text-charcoal leading-tight max-w-3xl"
+      >
+        Layanan Hukum
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-warm-gray leading-relaxed text-lg">
+        Memahami persoalan adalah langkah pertama sebelum menentukan langkah
+        berikutnya.
+      </p>
+    </div>
+  </section>
+
+  <!-- Problem Navigator -->
+  <section class="border-t border-charcoal/10">
+    <div class="editorial-container">
+      <ProblemNavigator />
+    </div>
+  </section>
+
+  <!-- Full Service List -->
+  <section class="py-16 lg:py-24 border-t border-charcoal/10">
+    <div class="editorial-container">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="w-8 h-[1px] bg-charcoal/20"></div>
+        <span class="text-sm tracking-widest text-warm-gray uppercase"
+          >Semua Layanan</span
+        >
+      </div>
+      <ServiceList />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <ContactCTA />
+</Layout>

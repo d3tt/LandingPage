@@ -1,0 +1,138 @@
+---
+import { navigation, whatsapp } from "../data/site";
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === "/") return currentPath === "/";
+  return currentPath.startsWith(href);
+}
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-charcoal/10 bg-ivory/95 backdrop-blur-sm"
+>
+  <nav
+    class="editorial-container flex items-center justify-between py-4"
+    aria-label="Navigasi utama"
+  >
+    <!-- Logo / Wordmark -->
+    <a href="/" class="flex flex-col leading-tight">
+      <span
+        class="font-heading text-xl font-semibold tracking-wider text-charcoal"
+        >IMELDALIUS</span
+      >
+      <span class="text-[10px] tracking-widest text-warm-gray"
+        >SH., MH., C.Med., CLD</span
+      >
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden items-center gap-8 md:flex">
+      {
+        navigation.items.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm uppercase tracking-widest transition-colors",
+              isActive(item.href)
+                ? "text-charcoal"
+                : "text-warm-gray hover:text-charcoal",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={whatsapp.getUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded bg-burgundy px-5 py-2.5 text-sm tracking-wide text-ivory transition-colors hover:bg-burgundy/90"
+      >
+        Hubungi via WhatsApp
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      class="flex flex-col gap-1.5 md:hidden"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="hamburger-line block h-[1.5px] w-6 bg-charcoal transition-all duration-300"></span>
+      <span class="hamburger-line block h-[1.5px] w-6 bg-charcoal transition-all duration-300"></span>
+      <span class="hamburger-line block h-[1.5px] w-6 bg-charcoal transition-all duration-300"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-charcoal/10 bg-ivory md:hidden"
+    role="navigation"
+    aria-label="Menu navigasi mobile"
+  >
+    <div class="editorial-container flex flex-col gap-4 py-6">
+      {
+        navigation.items.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm uppercase tracking-widest transition-colors py-1",
+              isActive(item.href)
+                ? "text-charcoal"
+                : "text-warm-gray hover:text-charcoal",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={whatsapp.getUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 rounded bg-burgundy px-5 py-3 text-center text-sm tracking-wide text-ivory transition-colors hover:bg-burgundy/90"
+      >
+        Hubungi via WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      const isOpen = !menu.classList.contains("hidden");
+
+      if (isOpen) {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Buka menu navigasi");
+      } else {
+        menu.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        btn.setAttribute("aria-label", "Tutup menu navigasi");
+      }
+
+      // Animate hamburger lines
+      const lines = btn.querySelectorAll(".hamburger-line");
+      lines[0]?.classList.toggle("translate-y-[4px]");
+      lines[0]?.classList.toggle("rotate-45");
+      lines[1]?.classList.toggle("opacity-0");
+      lines[2]?.classList.toggle("-translate-y-[4px]");
+      lines[2]?.classList.toggle("-rotate-45");
+    });
+  }
+</script>

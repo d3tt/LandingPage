@@ -1,0 +1,44 @@
+---
+import { whatsapp } from '../data/site';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const { 
+  title = "Ada persoalan hukum?", 
+  subtitle = "Ceritakan secara singkat situasi yang Anda hadapi." 
+} = Astro.props;
+---
+
+<section class="py-20 lg:py-28 bg-charcoal text-ivory">
+  <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    
+    <h2 class="font-heading text-3xl lg:text-4xl mb-4">
+      {title}
+    </h2>
+    
+    <p class="text-ivory/70 text-base max-w-lg mx-auto mb-10">
+      {subtitle}
+    </p>
+    
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+      <a 
+        href={whatsapp?.getUrl ? whatsapp.getUrl() : "https://wa.me/6281285315172"} 
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-burgundy text-ivory px-8 py-3 text-sm tracking-wide rounded hover:bg-burgundy/90 transition-colors w-full sm:w-auto"
+      >
+        Hubungi via WhatsApp
+      </a>
+      <a 
+        href="mailto:imeldalawyer21@gmail.com" 
+        class="bg-transparent border border-ivory/30 text-ivory px-8 py-3 text-sm tracking-wide rounded hover:border-ivory/60 transition-colors w-full sm:w-auto"
+      >
+        Kirim Email
+      </a>
+    </div>
+
+  </div>
+</section>

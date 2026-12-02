@@ -1,0 +1,50 @@
+---
+import { processSteps } from '../data/site';
+
+// Fallback in case processSteps doesn't export correctly
+const steps = processSteps || [
+  {
+    title: 'Konsultasi Awal',
+    description: 'Diskusi mendalam untuk memahami pokok permasalahan, kronologi kejadian, dan dokumen pendukung yang ada.'
+  },
+  {
+    title: 'Analisis Hukum',
+    description: 'Pemeriksaan aspek hukum secara menyeluruh berdasarkan peraturan perundang-undangan dan preseden.'
+  },
+  {
+    title: 'Strategi Penyelesaian',
+    description: 'Penyusunan langkah-langkah konkret, baik melalui jalur litigasi (pengadilan) maupun non-litigasi.'
+  },
+  {
+    title: 'Tindakan Hukum',
+    description: 'Pelaksanaan strategi hukum yang telah disepakati untuk melindungi kepentingan dan hak Anda.'
+  }
+];
+---
+
+<section class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="mb-16">
+      <h2 class="font-heading text-3xl lg:text-4xl text-charcoal">Cara Saya Membantu</h2>
+      <p class="text-warm-gray max-w-2xl mt-4 leading-relaxed">
+        Setiap persoalan hukum memiliki konteks yang berbeda. Penanganan dimulai dengan memahami persoalan, posisi hukum, dan langkah yang tersedia.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+      {steps.map((step, index) => (
+        <div class="border-t border-charcoal/10 pt-6">
+          <div class="font-heading text-4xl text-burgundy/30 mb-4">
+            {(index + 1).toString().padStart(2, '0')}
+          </div>
+          <h3 class="text-lg font-semibold text-charcoal mb-2">
+            {step.title}
+          </h3>
+          <p class="text-sm text-warm-gray leading-relaxed">
+            {step.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

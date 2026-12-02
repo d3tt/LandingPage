@@ -1,0 +1,93 @@
+---
+import Layout from "../layouts/Layout.astro";
+import RoleSection from "../components/RoleSection.astro";
+import MediatorSection from "../components/MediatorSection.astro";
+import DocumentationGallery from "../components/DocumentationGallery.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { seo, lawyer, profile, whatsapp } from "../data/site";
+---
+
+<Layout title={seo.aboutTitle} description={seo.aboutDescription}>
+  <!-- Hero -->
+  <section class="py-16 lg:py-24 animate-fade-in">
+    <div class="editorial-container">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 lg:gap-16 items-start"
+      >
+        <!-- Text -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-[1px] bg-charcoal/20"></div>
+            <span class="text-sm tracking-widest text-warm-gray uppercase"
+              >Tentang</span
+            >
+          </div>
+
+          <h1
+            class="font-heading text-4xl md:text-5xl lg:text-6xl font-medium text-charcoal leading-tight"
+          >
+            {lawyer.fullName}
+          </h1>
+
+          <p class="text-sm uppercase tracking-widest text-warm-gray mt-4">
+            {lawyer.rolesShort}
+          </p>
+
+          <div class="mt-8 max-w-2xl space-y-4 text-warm-gray leading-relaxed">
+            <p>
+              Imeldalius adalah seorang profesional hukum yang menjalankan peran
+              sebagai Dosen, Lawyer/Advokat, dan Mediator. Pendekatan yang
+              digunakan dalam setiap penanganan persoalan hukum bersifat
+              profesional, terukur, dan berorientasi pada penyelesaian.
+            </p>
+            <p>
+              Setiap persoalan hukum memiliki konteks dan kebutuhan yang
+              berbeda. Penanganan dilakukan berdasarkan pemahaman menyeluruh
+              terhadap fakta, posisi hukum, serta ketentuan yang berlaku.
+            </p>
+          </div>
+        </div>
+
+        <!-- Portrait -->
+        <div class="w-full max-w-[400px] mx-auto lg:mx-0">
+          <div
+            class="aspect-[3/4] bg-charcoal/5 border border-charcoal/10 flex items-center justify-center"
+          >
+            <span class="text-warm-gray italic text-sm"
+              >Professional Portrait</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Roles -->
+  <section class="py-16 lg:py-24 border-t border-charcoal/10">
+    <div class="editorial-container">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="w-8 h-[1px] bg-charcoal/20"></div>
+        <span class="text-sm tracking-widest text-warm-gray uppercase"
+          >Peran Profesional</span
+        >
+      </div>
+      <RoleSection />
+    </div>
+  </section>
+
+  <!-- Mediator -->
+  <MediatorSection />
+
+  <!-- Documentation -->
+  <section class="py-16 lg:py-24 border-t border-charcoal/10">
+    <div class="editorial-container">
+      <DocumentationGallery />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <ContactCTA
+    title="Ingin berkonsultasi?"
+    subtitle="Hubungi Imeldalius untuk mendiskusikan persoalan hukum yang Anda hadapi."
+  />
+</Layout>

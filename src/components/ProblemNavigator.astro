@@ -1,0 +1,94 @@
+---
+import { services, problemChoices, whatsapp } from '../data/site';
+
+const serviceData = services.map(s => ({
+  id: s.id,
+  title: s.title,
+  description: s.description,
+  waUrl: `${whatsapp.url}?text=${encodeURIComponent(s.whatsappMessage)}`
+}));
+---
+
+<section class="mx-auto max-w-4xl py-16">
+  <h2 class="mb-8 font-serif text-2xl font-medium text-[#171717]">
+    Apa yang sedang Anda hadapi?
+  </h2>
+
+  <div class="flex flex-wrap gap-3" id="problem-buttons">
+    {problemChoices.map((choice) => (
+      <button
+        type="button"
+        data-service-id={choice.serviceId}
+        class="problem-btn rounded border border-[#171717]/20 px-5 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:border-[#651F2A] hover:text-[#651F2A]"
+      >
+        {choice.label}
+      </button>
+    ))}
+  </div>
+
+  <div
+    id="problem-result"
+    class="mt-12 hidden flex-col items-start gap-4 border-l-2 border-[#651F2A] pl-6 transition-all duration-300"
+  >
+    <h3 id="result-title" class="font-serif text-2xl text-[#171717]"></h3>
+    <p id="result-description" class="max-w-2xl text-[#68645D]"></p>
+    <a
+      id="result-wa"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-4 rounded bg-[#651F2A] px-6 py-3 text-sm font-medium text-[#F6F2EA] transition-colors hover:bg-[#651F2A]/90"
+    >
+      Diskusikan langsung melalui WhatsApp
+    </a>
+  </div>
+</section>
+
+<script id="service-data" type="application/json" set:html={JSON.stringify(serviceData)}></script>
+
+<script>
+  const serviceDataEl = document.getElementById('service-data');
+  if (serviceDataEl) {
+    const serviceData = JSON.parse(serviceDataEl.textContent || '[]');
+    const buttons = document.querySelectorAll('.problem-btn');
+    const resultArea = document.getElementById('problem-result');
+    const resultTitle = document.getElementById('result-title');
+    const resultDesc = document.getElementById('result-description');
+    const resultWa = document.getElementById('result-wa');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Reset styles for all buttons
+        buttons.forEach(b => {
+          b.classList.remove('border-[#651F2A]', 'text-[#651F2A]', 'bg-[#651F2A]/5');
+          b.classList.add('border-[#171717]/20', 'text-[#171717]');
+        });
+
+        // Add active style to clicked button
+        btn.classList.remove('border-[#171717]/20', 'text-[#171717]');
+        btn.classList.add('border-[#651F2A]', 'text-[#651F2A]', 'bg-[#651F2A]/5');
+
+        const serviceId = btn.getAttribute('data-service-id');
+        const service = serviceData.find((s: any) => s.id === serviceId);
+
+        if (service && resultArea && resultTitle && resultDesc && resultWa) {
+          resultTitle.textContent = service.title;
+          resultDesc.textContent = service.description;
+          resultWa.setAttribute('href', service.waUrl);
+          
+          resultArea.classList.remove('hidden');
+          resultArea.classList.add('flex');
+          
+          // Small animation effect
+          resultArea.style.opacity = '0';
+          resultArea.style.transform = 'translateY(10px)';
+          setTimeout(() => {
+            resultArea.style.transition = 'all 300ms ease';
+            resultArea.style.opacity = '1';
+            resultArea.style.transform = 'translateY(0)';
+          }, 10);
+        }
+      });
+    });
+  }
+</script>
