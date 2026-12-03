@@ -8,13 +8,13 @@ export const lawyer = {
   credentials: "SH., MH., C.Med., CLD",
   fullName: "Imeldalius, SH., MH., C.Med., CLD",
   roles: ["Dosen", "Lawyer / Advokat", "Mediator"],
-  rolesShort: "Dosen · Lawyer / Advokat · Mediator",
+  rolesShort: "Dosen, lawyer / advokat, dan mediator",
   tagline:
     "Pendampingan hukum yang profesional, terukur, dan berorientasi pada penyelesaian.",
   phone: "081285315172",
   whatsappNumber: "6281285315172",
   email: "imeldalawyer21@gmail.com",
-  copyright: `© ${new Date().getFullYear()} Imeldalius. All rights reserved.`,
+  copyright: `© ${new Date().getFullYear()} Imeldalius. Hak cipta dilindungi.`,
 } as const;
 
 // Alias for components that import "profile"

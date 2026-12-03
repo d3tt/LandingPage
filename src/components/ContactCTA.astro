@@ -1,44 +1,39 @@
 ---
-import { whatsapp } from '../data/site';
+import { whatsapp, contact } from "../data/site";
 
 interface Props {
   title?: string;
   subtitle?: string;
 }
 
-const { 
-  title = "Ada persoalan hukum?", 
-  subtitle = "Ceritakan secara singkat situasi yang Anda hadapi." 
+const {
+  title = "Ada persoalan hukum?",
+  subtitle = "Ceritakan secara singkat situasi yang Anda hadapi. Pesan pertama cukup beberapa kalimat.",
 } = Astro.props;
+
+const phoneDisplay = contact.phone.replace(/^(\d{4})(\d{4})(\d+)$/, "$1 $2 $3");
 ---
 
-<section class="py-20 lg:py-28 bg-charcoal text-ivory">
-  <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
-    
-    <h2 class="font-heading text-3xl lg:text-4xl mb-4">
-      {title}
-    </h2>
-    
-    <p class="text-ivory/70 text-base max-w-lg mx-auto mb-10">
-      {subtitle}
-    </p>
-    
-    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-      <a 
-        href={whatsapp?.getUrl ? whatsapp.getUrl() : "https://wa.me/6281285315172"} 
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bg-burgundy text-ivory px-8 py-3 text-sm tracking-wide rounded hover:bg-burgundy/90 transition-colors w-full sm:w-auto"
-      >
-        Hubungi via WhatsApp
-      </a>
-      <a 
-        href="mailto:imeldalawyer21@gmail.com" 
-        class="bg-transparent border border-ivory/30 text-ivory px-8 py-3 text-sm tracking-wide rounded hover:border-ivory/60 transition-colors w-full sm:w-auto"
-      >
-        Kirim Email
-      </a>
+<section class="on-baize bg-baize text-white">
+  <div class="wrap grid grid-cols-1 gap-10 py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:py-24">
+    <div class="max-w-xl">
+      <h2 class="text-[2.25rem] leading-tight lg:text-[3rem]">{title}</h2>
+      <p class="mt-4 text-lg text-white/75">{subtitle}</p>
     </div>
 
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href={whatsapp.getUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-paper">
+          Hubungi via WhatsApp
+        </a>
+        <a href={`mailto:${contact.email}`} class="btn btn-on-baize">Kirim email</a>
+      </div>
+      <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+        <dt class="text-white/60">WhatsApp</dt>
+        <dd class="text-white/90">{phoneDisplay}</dd>
+        <dt class="text-white/60">Email</dt>
+        <dd class="break-all text-white/90">{contact.email}</dd>
+      </dl>
+    </div>
   </div>
 </section>

@@ -1,67 +1,40 @@
 ---
-import { homeServicePreview, whatsapp } from '../data/site';
-
-// Fallback just in case
-const services = homeServicePreview || [
-  { title: "Hukum Keluarga", description: "Perceraian, hak asuh anak, dan waris." },
-  { title: "Hukum Perdata", description: "Wanprestasi, sengketa tanah, dan perjanjian." },
-  { title: "Hukum Pidana", description: "Pendampingan pelaporan dan pembelaan." },
-  { title: "Hukum Perusahaan", description: "Legal drafting, sengketa bisnis, dan ketenagakerjaan." },
-  { title: "Mediasi", description: "Penyelesaian sengketa alternatif di luar pengadilan." },
-  { title: "Konsultasi Hukum", description: "Sesi diskusi dan pendapat hukum tertulis." }
-];
-
-const getWaUrl = (service: typeof homeServicePreview[0]) => {
-  return whatsapp.getUrl(service.whatsappMessage);
-};
+import { homeServicePreview, services, whatsapp } from "../data/site";
 ---
 
-<section class="py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-12">
-    <div class="mb-16">
-      <h2 class="font-heading text-3xl lg:text-4xl text-charcoal">Bidang Layanan</h2>
-      <p class="text-warm-gray max-w-2xl mt-4 leading-relaxed">
-        Layanan hukum terfokus untuk individu dan perusahaan, disesuaikan dengan kebutuhan serta kompleksitas setiap perkara.
-      </p>
+<section class="border-t border-line bg-sheet py-20 lg:py-28">
+  <div class="wrap">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-[2rem] leading-tight text-ink lg:text-[2.5rem]">Bidang layanan</h2>
+        <p class="mt-4 text-ink-2">
+          Layanan hukum untuk individu dan perusahaan, disesuaikan dengan kebutuhan serta
+          kompleksitas setiap perkara.
+        </p>
+      </div>
+      <a href="/layanan" class="text-link shrink-0 text-[0.9375rem]">Lihat semua {services.length} layanan</a>
     </div>
 
-    <div class="flex flex-col border-t border-charcoal/10">
-      {services.map((service, index) => (
-        <div class="group flex flex-col md:flex-row md:items-center py-6 border-b border-charcoal/10 hover:bg-charcoal/[0.02] transition-colors duration-300 px-4 -mx-4">
-          <div class="font-heading text-lg text-warm-gray w-16 mb-2 md:mb-0">
-            {(index + 1).toString().padStart(2, '0')}
-          </div>
-          
-          <div class="flex-1 mb-2 md:mb-0 md:pr-8">
-            <h3 class="text-base font-medium text-charcoal">
-              {service.title}
-            </h3>
-          </div>
-          
-          <div class="flex-1 md:pr-8 mb-4 md:mb-0">
-            <p class="text-sm text-warm-gray">
-              {service.description}
-            </p>
-          </div>
-          
-          <div class="w-full md:w-auto flex justify-start md:justify-end">
-            <a 
-              href={getWaUrl(service)} 
+    <ul class="mt-12 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+      {
+        homeServicePreview.map((s) => (
+          <li class="flex flex-col gap-2 border-t border-line py-6 sm:flex-row sm:items-baseline sm:gap-6">
+            <div class="flex-1">
+              <h3 class="text-[1.375rem] text-ink">{s.title}</h3>
+              <p class="mt-1 text-[0.9375rem] text-ink-2">{s.description}</p>
+            </div>
+            <a
+              href={whatsapp.getUrl(s.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-sm text-burgundy group-hover:translate-x-1 transition-transform duration-300 inline-flex items-center"
+              class="text-link shrink-0 text-sm"
+              aria-label={`Konsultasikan persoalan ${s.title} via WhatsApp`}
             >
-              Konsultasikan &rarr;
+              Konsultasikan
             </a>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <div class="mt-12 flex justify-start">
-      <a href="/layanan" class="text-sm text-burgundy font-medium hover:opacity-80 transition-opacity">
-        Lihat semua layanan &rarr;
-      </a>
-    </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

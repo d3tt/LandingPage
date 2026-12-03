@@ -1,26 +1,20 @@
 ---
+const roles = [
+  { title: "Dosen", text: "Latar akademis yang membentuk cara menganalisis perkara" },
+  { title: "Lawyer / advokat", text: "Pendampingan hukum sesuai kebutuhan perkara" },
+  { title: "Mediator bersertifikat", text: "Penyelesaian lewat mediasi apabila memungkinkan" },
+];
 ---
 
-<section class="py-6 border-y border-charcoal/10">
-  <div class="max-w-7xl mx-auto px-6 lg:px-12">
-    <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
-      
-      <div class="px-6 text-sm tracking-widest text-warm-gray uppercase text-center w-full md:w-auto">
-        Dosen
-      </div>
-      
-      <div class="hidden md:block w-px h-4 bg-charcoal/20"></div>
-      
-      <div class="px-6 text-sm tracking-widest text-warm-gray uppercase text-center w-full md:w-auto border-t md:border-t-0 border-charcoal/10 pt-4 md:pt-0">
-        Lawyer / Advokat
-      </div>
-      
-      <div class="hidden md:block w-px h-4 bg-charcoal/20"></div>
-      
-      <div class="px-6 text-sm tracking-widest text-warm-gray uppercase text-center w-full md:w-auto border-t md:border-t-0 border-charcoal/10 pt-4 md:pt-0">
-        Mediator
-      </div>
-      
-    </div>
-  </div>
+<section class="border-y border-line bg-sheet" aria-label="Peran profesional">
+  <ul class="wrap grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+    {
+      roles.map((r) => (
+        <li class="py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+          <p class="font-heading text-xl text-ink">{r.title}</p>
+          <p class="mt-1 text-sm text-ink-2">{r.text}</p>
+        </li>
+      ))
+    }
+  </ul>
 </section>

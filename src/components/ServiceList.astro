@@ -1,36 +1,23 @@
 ---
-import { services, whatsapp } from '../data/site';
+import { services, whatsapp } from "../data/site";
 ---
-<section class="mx-auto max-w-4xl py-12">
-  <div class="flex flex-col">
-    {services.map((service, index) => {
-      const num = (index + 1).toString().padStart(2, '0');
-      const waLink = `${whatsapp.url}?text=${encodeURIComponent(service.whatsappMessage)}`;
-      return (
-        <div class="group flex flex-col items-start gap-6 border-b border-[#171717]/10 py-8 transition-colors hover:bg-[#171717]/[0.02] sm:flex-row sm:items-center sm:gap-8 sm:px-6">
-          <div class="font-heading text-3xl text-[#68645D]/40 sm:w-12">
-            {num}
-          </div>
-          <div class="flex-1">
-            <h3 class="text-xl font-medium text-[#171717]">
-              {service.title}
-            </h3>
-            <p class="mt-2 text-base text-[#68645D]">
-              {service.description}
-            </p>
-          </div>
-          <div class="mt-4 sm:mt-0 sm:shrink-0">
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm font-medium text-[#651F2A] hover:underline"
-            >
-              Diskusikan melalui WhatsApp
-            </a>
-          </div>
-        </div>
-      );
-    })}
-  </div>
-</section>
+
+<ul class="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+  {
+    services.map((s) => (
+      <li id={s.id} class="flex scroll-mt-24 flex-col gap-2 border-t border-line py-6">
+        <h3 class="text-[1.5rem] text-ink">{s.title}</h3>
+        <p class="text-[0.9375rem] text-ink-2">{s.description}</p>
+        <a
+          href={whatsapp.getUrl(s.whatsappMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link mt-2 self-start text-sm"
+          aria-label={`Diskusikan persoalan ${s.title} via WhatsApp`}
+        >
+          Diskusikan via WhatsApp
+        </a>
+      </li>
+    ))
+  }
+</ul>

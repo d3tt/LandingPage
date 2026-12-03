@@ -1,0 +1,102 @@
+---
+// Panel "meja hijau": pengunjung memilih jenis persoalan,
+// lalu melihat pesan pembuka WhatsApp yang akan terkirim.
+import { services, problemChoices, whatsapp } from "../data/site";
+
+interface Props {
+  heading?: string;
+  headingLevel?: "h2" | "h3";
+}
+
+const { heading = "Apa yang sedang Anda hadapi?", headingLevel = "h2" } = Astro.props;
+const Heading = headingLevel;
+
+const options = problemChoices.map((c) => {
+  const s = services.find((x) => x.id === c.serviceId)!;
+  return {
+    label: c.label,
+    message: s.whatsappMessage,
+    description: s.description,
+    url: whatsapp.getUrl(s.whatsappMessage),
+  };
+});
+---
+
+<div data-picker class="on-baize rounded-2xl bg-baize p-5 text-white sm:p-8">
+  <Heading class="font-heading text-[1.75rem] leading-tight sm:text-[2rem]">{heading}</Heading>
+  <p class="mt-2 text-[0.9375rem] text-white/70">
+    Pilih yang paling dekat dengan situasi Anda. Pesan pembukanya sudah disiapkan.
+  </p>
+
+  <div class="mt-6 flex flex-wrap gap-2" role="radiogroup" aria-label="Jenis persoalan">
+    {
+      options.map((o, i) => (
+        <button
+          type="button"
+          role="radio"
+          aria-checked={i === 0 ? "true" : "false"}
+          data-message={o.message}
+          data-description={o.description}
+          data-url={o.url}
+          class="picker-chip min-h-10 rounded-lg border border-white/20 px-4 text-[0.9375rem] text-white/85 transition-colors hover:border-white/50 hover:text-white aria-checked:border-sheet aria-checked:bg-sheet aria-checked:text-baize-deep"
+        >
+          {o.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <figure class="mt-6 rounded-xl bg-sheet p-5 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12),0_12px_32px_-12px_rgb(0_0_0/0.35)] sm:p-6">
+    <figcaption class="flex items-center gap-2 text-sm text-ink-3">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.3A8.5 8.5 0 1 1 21 12Z"/></svg>
+      Pesan pembuka Anda
+    </figcaption>
+    <blockquote class="mt-3 font-heading text-[1.3125rem] leading-snug text-ink" data-picker-message aria-live="polite">
+      {options[0].message}
+    </blockquote>
+    <p class="mt-3 border-t border-line pt-3 text-sm text-ink-2" data-picker-description>
+      {options[0].description}
+    </p>
+  </figure>
+
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+    <a
+      href={options[0].url}
+      data-picker-link
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-paper"
+    >
+      Kirim pesan via WhatsApp
+    </a>
+    <span class="text-sm text-white/60">Pesan masih bisa Anda ubah sebelum dikirim</span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-picker]").forEach((root) => {
+    const chips = root.querySelectorAll<HTMLButtonElement>(".picker-chip");
+    const msg = root.querySelector("[data-picker-message]");
+    const desc = root.querySelector("[data-picker-description]");
+    const link = root.querySelector("[data-picker-link]");
+
+    const select = (chip: HTMLButtonElement) => {
+      chips.forEach((c) => c.setAttribute("aria-checked", String(c === chip)));
+      if (msg) msg.textContent = chip.dataset.message ?? "";
+      if (desc) desc.textContent = chip.dataset.description ?? "";
+      if (link) link.setAttribute("href", chip.dataset.url ?? "#");
+    };
+
+    chips.forEach((chip, i) => {
+      chip.addEventListener("click", () => select(chip));
+      chip.addEventListener("keydown", (e) => {
+        const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!dir) return;
+        e.preventDefault();
+        const next = chips[(i + dir + chips.length) % chips.length];
+        next.focus();
+        select(next);
+      });
+    });
+  });
+</script>

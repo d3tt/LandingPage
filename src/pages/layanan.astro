@@ -1,55 +1,35 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ServiceList from "../components/ServiceList.astro";
-import ProblemNavigator from "../components/ProblemNavigator.astro";
+import IssuePicker from "../components/IssuePicker.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import { seo } from "../data/site";
 ---
 
 <Layout title={seo.servicesTitle} description={seo.servicesDescription}>
-  <!-- Hero -->
-  <section class="py-16 lg:py-24 animate-fade-in">
-    <div class="editorial-container">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-[1px] bg-charcoal/20"></div>
-        <span class="text-sm tracking-widest text-warm-gray uppercase"
-          >Layanan</span
-        >
+  <section class="pb-16 pt-10 sm:pt-16 lg:pb-24 lg:pt-20">
+    <div class="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-16">
+      <div class="enter max-w-xl lg:pt-6">
+        <h1 class="text-[2.5rem] leading-[1.08] text-ink sm:text-[3.25rem] lg:text-[3.75rem]">Layanan hukum</h1>
+        <p class="mt-6 text-lg text-ink-2">
+          Memahami persoalan adalah langkah pertama sebelum menentukan langkah berikutnya. Pilih jenis
+          persoalan Anda, atau lihat semua bidang layanan di bawah.
+        </p>
       </div>
-
-      <h1
-        class="font-heading text-4xl md:text-5xl lg:text-6xl font-medium text-charcoal leading-tight max-w-3xl"
-      >
-        Layanan Hukum
-      </h1>
-
-      <p class="mt-6 max-w-2xl text-warm-gray leading-relaxed text-lg">
-        Memahami persoalan adalah langkah pertama sebelum menentukan langkah
-        berikutnya.
-      </p>
-    </div>
-  </section>
-
-  <!-- Problem Navigator -->
-  <section class="border-t border-charcoal/10">
-    <div class="editorial-container">
-      <ProblemNavigator />
-    </div>
-  </section>
-
-  <!-- Full Service List -->
-  <section class="py-16 lg:py-24 border-t border-charcoal/10">
-    <div class="editorial-container">
-      <div class="flex items-center gap-3 mb-10">
-        <div class="w-8 h-[1px] bg-charcoal/20"></div>
-        <span class="text-sm tracking-widest text-warm-gray uppercase"
-          >Semua Layanan</span
-        >
+      <div class="enter-2">
+        <IssuePicker />
       </div>
-      <ServiceList />
     </div>
   </section>
 
-  <!-- Contact -->
+  <section class="border-t border-line bg-sheet py-20 lg:py-28">
+    <div class="wrap">
+      <h2 class="text-[2rem] leading-tight text-ink lg:text-[2.5rem]">Semua bidang layanan</h2>
+      <div class="mt-10">
+        <ServiceList />
+      </div>
+    </div>
+  </section>
+
   <ContactCTA />
 </Layout>

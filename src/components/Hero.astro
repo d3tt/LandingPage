@@ -1,60 +1,25 @@
 ---
-// Hero.astro
-import { whatsapp } from '../data/site';
+import { lawyer } from "../data/site";
+import IssuePicker from "./IssuePicker.astro";
 ---
 
-<section class="py-16 lg:py-24 animate-fade-in">
-  <div class="max-w-7xl mx-auto px-6 lg:px-12">
-    <div class="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-12 lg:gap-8 items-center">
-      
-      <!-- Left Content -->
-      <div class="flex flex-col">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-8 h-[1px] bg-charcoal/20"></div>
-          <span class="text-sm tracking-widest text-warm-gray uppercase">IMELDALIUS</span>
-        </div>
-        
-        <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-medium text-charcoal leading-tight">
-          Imeldalius
-        </h1>
-        
-        <p class="text-base text-warm-gray tracking-wide mt-2">
-          SH., MH., C.Med., CLD
-        </p>
-        
-        <p class="text-sm uppercase tracking-widest text-warm-gray mt-4">
-          Dosen · Lawyer / Advokat · Mediator
-        </p>
-        
-        <p class="text-lg lg:text-xl text-charcoal mt-6 max-w-lg leading-relaxed font-body">
-          Pendampingan hukum yang profesional, terukur, dan berorientasi pada penyelesaian.
-        </p>
-        
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a 
-            href={whatsapp?.getUrl ? whatsapp.getUrl() : "https://wa.me/6281285315172"} 
-            class="bg-burgundy text-ivory px-7 py-3 text-sm tracking-wide rounded hover:bg-burgundy/90 transition-colors inline-block"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Konsultasi via WhatsApp
-          </a>
-          <a 
-            href="/layanan" 
-            class="bg-transparent border border-charcoal/30 text-charcoal px-7 py-3 text-sm tracking-wide rounded hover:border-charcoal/60 transition-colors inline-block"
-          >
-            Lihat Layanan
-          </a>
-        </div>
+<section class="pb-16 pt-10 sm:pt-16 lg:pb-24 lg:pt-20">
+  <div class="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-16">
+    <div class="enter max-w-xl">
+      <h1 class="text-[2.5rem] leading-[1.08] tracking-[-0.01em] text-ink sm:text-[3.25rem] lg:text-[3.75rem]">
+        Pendampingan hukum yang terukur dan berorientasi pada penyelesaian
+      </h1>
+      <p class="mt-6 text-lg text-ink-2">
+        {lawyer.fullName}. {lawyer.rolesShort.charAt(0).toUpperCase() + lawyer.rolesShort.slice(1)}.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="/layanan" class="btn btn-quiet">Lihat layanan</a>
+        <a href="/tentang" class="text-link text-[0.9375rem]">Profil lengkap</a>
       </div>
+    </div>
 
-      <!-- Right Content (Portrait Placeholder) -->
-      <div class="w-full flex justify-center lg:justify-end">
-        <div class="w-full max-w-md aspect-[3/4] bg-charcoal/5 border border-charcoal/10 flex items-center justify-center">
-          <span class="text-warm-gray italic">Professional Portrait</span>
-        </div>
-      </div>
-
+    <div class="enter-2">
+      <IssuePicker headingLevel="h2" />
     </div>
   </div>
 </section>

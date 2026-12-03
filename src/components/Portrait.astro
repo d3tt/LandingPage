@@ -1,0 +1,36 @@
+---
+// Foto profil. Jika public/images/profile/portrait.(webp|jpg|png) belum ada,
+// tampil sebagai papan nama sampai fotonya ditambahkan.
+import { findPortrait } from "../lib/images";
+import { lawyer } from "../data/site";
+
+interface Props {
+  class?: string;
+  eager?: boolean;
+}
+
+const { class: className = "", eager = false } = Astro.props;
+const src = findPortrait();
+---
+
+<div class:list={["relative aspect-[4/5] overflow-hidden rounded-2xl", className]}>
+  {
+    src ? (
+      <img
+        src={src}
+        alt={`Foto ${lawyer.fullName}`}
+        class="h-full w-full object-cover"
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    ) : (
+      <div class="flex h-full w-full flex-col justify-end bg-baize-soft p-6 sm:p-8">
+        <div class="border-t border-baize/25 pt-4">
+          <p class="font-heading text-[2.5rem] leading-none text-baize-deep">{lawyer.name}</p>
+          <p class="mt-2 text-sm text-baize/80">{lawyer.credentials}</p>
+          <p class="mt-1 text-sm text-baize/60">{lawyer.rolesShort}</p>
+        </div>
+      </div>
+    )
+  }
+</div>
