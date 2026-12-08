@@ -208,17 +208,17 @@ export const problemChoices = [
 export const seo = {
   siteName: "Imeldalius",
   homeTitle:
-    "Imeldalius, SH., MH., C.Med., CLD | Lawyer, Advokat & Mediator",
+    "Lawyer & Advokat Inhu (Indragiri Hulu) | Imeldalius, SH., MH., C.Med., CLD",
   homeDescription:
-    "Website profesional Imeldalius, SH., MH., C.Med., CLD — Dosen, Lawyer/Advokat, dan Mediator. Informasi layanan hukum dan kontak konsultasi.",
+    "Lawyer, advokat, dan pengacara di Indragiri Hulu (Inhu), Riau. Imeldalius, SH., MH., C.Med., CLD melayani konsultasi pidana, perdata, perceraian, waris, dan mediasi. Hubungi via WhatsApp.",
   aboutTitle:
-    "Tentang Imeldalius, SH., MH., C.Med., CLD | Profil Profesional",
+    "Tentang Imeldalius, SH., MH., C.Med., CLD | Advokat & Mediator Inhu",
   aboutDescription:
-    "Profil profesional Imeldalius, SH., MH., C.Med., CLD — Dosen, Lawyer/Advokat, dan Mediator. Pengalaman dan pendekatan dalam penanganan persoalan hukum.",
+    "Profil Imeldalius, SH., MH., C.Med., CLD, dosen, advokat, dan mediator bersertifikat di Indragiri Hulu (Inhu), Riau. Pengalaman dan pendekatan dalam penanganan persoalan hukum.",
   servicesTitle:
-    "Layanan Hukum | Imeldalius, SH., MH., C.Med., CLD",
+    "Layanan Hukum di Inhu, Riau | Imeldalius, SH., MH., C.Med., CLD",
   servicesDescription:
-    "Layanan hukum profesional oleh Imeldalius, SH., MH., C.Med., CLD meliputi pidana, perdata, bisnis, perceraian, waris, tipikor, dan lainnya.",
+    "Layanan pengacara di Indragiri Hulu (Inhu), Riau: pidana, perdata, bisnis, perceraian, waris, gono-gini, tipikor, dan mediasi oleh Imeldalius, SH., MH., C.Med., CLD.",
   ogImage: "/images/og-image.jpg",
   locale: "id_ID",
 } as const;

@@ -70,11 +70,12 @@ const currentPath = Astro.url.pathname;
         address: {
           "@type": "PostalAddress",
           streetAddress: "Jl. Lintas Selatan RT 002 RW 001, Desa Aur Cina",
-          addressLocality: "Batang Cenaku",
+          addressLocality: "Batang Cenaku, Indragiri Hulu",
           addressRegion: "Riau",
           addressCountry: "ID",
         },
         hasMap: office.mapsUrl,
+        areaServed: ["Indragiri Hulu", "Rengat", "Riau"],
         url: Astro.site || "",
         knowsAbout: [
           "Hukum Pidana",
