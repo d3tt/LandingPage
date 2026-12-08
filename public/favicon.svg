@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#651F2A" rx="8"/>
-  <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" 
-    font-family="Georgia, serif" font-size="36" font-weight="600" fill="#F6F2EA">I</text>
+  <rect width="64" height="64" fill="#1d4636" rx="14"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="600" fill="#f4f5f2">I</text>
 </svg>
