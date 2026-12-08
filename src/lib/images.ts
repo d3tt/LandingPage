@@ -19,7 +19,7 @@ function imagesIn(rel: string): string[] {
 /** Foto profil: gambar pertama di public/images/profile (nama file bebas, "portrait" diutamakan) */
 export function findPortrait(): string | null {
   const all = imagesIn("images/profile");
-  return all.find((f) => /portrait|profil/i.test(f)) ?? all[0] ?? null;
+  return all.find((f) => /portrait/i.test(f.split("/").pop() ?? "")) ?? all[0] ?? null;
 }
 
 /** Foto dokumentasi: semua gambar di public/images/documentation, urut nama file */

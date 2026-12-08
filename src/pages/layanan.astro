@@ -7,11 +7,11 @@ import { seo } from "../data/site";
 ---
 
 <Layout title={seo.servicesTitle} description={seo.servicesDescription}>
-  <section class="pb-16 pt-10 sm:pt-16 lg:pb-24 lg:pt-20">
+  <section class="on-baize bg-night pb-16 pt-10 text-white sm:pt-16 lg:pb-24 lg:pt-20">
     <div class="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-16">
       <div class="enter max-w-xl lg:pt-6">
-        <h1 class="text-[2.5rem] leading-[1.08] text-ink sm:text-[3.25rem] lg:text-[3.75rem]">Layanan hukum</h1>
-        <p class="mt-6 text-lg text-ink-2">
+        <h1 class="text-[2.75rem] leading-[1.04] sm:text-[3.5rem] lg:text-[4.25rem]">Layanan hukum</h1>
+        <p class="mt-6 text-lg text-white/70">
           Memahami persoalan adalah langkah pertama sebelum menentukan langkah berikutnya. Pilih jenis
           persoalan Anda, atau lihat semua bidang layanan di bawah.
         </p>
@@ -22,9 +22,9 @@ import { seo } from "../data/site";
     </div>
   </section>
 
-  <section class="border-t border-line bg-sheet py-20 lg:py-28">
+  <section class="on-baize border-t border-white/10 bg-night-2 py-20 text-white lg:py-28">
     <div class="wrap">
-      <h2 class="text-[2rem] leading-tight text-ink lg:text-[2.5rem]">Semua bidang layanan</h2>
+      <h2 class="text-[2.25rem] leading-tight lg:text-[3rem]">Semua bidang layanan</h2>
       <div class="mt-10">
         <ServiceList />
       </div>

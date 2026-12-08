@@ -3,20 +3,30 @@ import { lawyer } from "../data/site";
 ---
 
 <section class="py-20 lg:py-28">
-  <div class="wrap grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20">
-    <div>
+  <div class="wrap grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,24rem)_1fr] lg:gap-20">
+    <div class="relative mx-auto w-full max-w-sm md:mx-0">
+      <div class="absolute -bottom-4 -left-4 h-full w-full rounded-2xl bg-baize" aria-hidden="true"></div>
+      <img
+        src="/images/profile/duduk.webp"
+        alt={`Foto ${lawyer.fullName} mengenakan toga advokat`}
+        width="1000"
+        height="1417"
+        class="relative block aspect-[4/5] w-full rounded-2xl object-cover object-top"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="max-w-xl">
       <h2 class="text-[2.25rem] leading-tight text-ink lg:text-[3rem]">Tentang {lawyer.name}</h2>
       <p class="mt-2 text-ink-3">{lawyer.credentials}</p>
-    </div>
-    <div>
-      <p class="font-heading text-[1.5rem] leading-snug text-ink lg:text-[1.75rem]">
+      <p class="mt-8 font-heading text-[1.5rem] leading-snug text-ink lg:text-[1.75rem]">
         Setiap persoalan hukum ditangani berdasarkan fakta, kebutuhan, dan ketentuan yang berlaku.
       </p>
       <p class="mt-5 text-lg text-ink-2">
         Imeldalius adalah seorang dosen, lawyer/advokat, dan mediator yang menjalankan praktik hukum
         dengan pendekatan profesional dan terukur.
       </p>
-      <a href="/tentang" class="btn btn-quiet mt-8">Baca profil lengkap</a>
+      <a href="/tentang" class="btn btn-primary mt-8">Baca profil lengkap</a>
     </div>
   </div>
 </section>

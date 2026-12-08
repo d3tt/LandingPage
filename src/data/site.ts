@@ -49,6 +49,12 @@ export const whatsapp = {
   },
 } as const;
 
+export const office = {
+  // Tulis alamat lengkap kantor di sini agar tampil di footer
+  address: "",
+  mapsUrl: "https://maps.app.goo.gl/vEN32cNtiLZGh3NU7",
+} as const;
+
 export const socials = [
   { id: "instagram", label: "Instagram", handle: "@amellaw1", url: "https://www.instagram.com/amellaw1" },
   { id: "tiktok", label: "TikTok", handle: "@amellaw.sh.mh.c.med", url: "https://www.tiktok.com/@amellaw.sh.mh.c.med" },

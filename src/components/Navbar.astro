@@ -13,11 +13,11 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-paper/92 backdrop-blur-md">
+<header class="on-baize sticky top-0 z-50 border-b border-white/10 bg-night/90 text-white backdrop-blur-md">
   <nav class="wrap flex h-16 items-center justify-between gap-6" aria-label="Navigasi utama">
     <a href="/" class="flex items-baseline gap-2" aria-label="Imeldalius, beranda">
-      <span class="font-heading text-[1.375rem] leading-none text-ink">{lawyer.name}</span>
-      <span class="hidden text-xs text-ink-3 sm:inline">{lawyer.credentials}</span>
+      <span class="font-heading text-[1.375rem] leading-none text-white">{lawyer.name}</span>
+      <span class="hidden text-xs text-white/50 sm:inline">{lawyer.credentials}</span>
     </a>
 
     <div class="hidden items-center gap-1 md:flex">
@@ -28,24 +28,18 @@ function isActive(href: string): boolean {
             aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "flex flex-col rounded-md px-3 py-2 text-[0.9375rem] transition-colors",
-              isActive(item.href) ? "text-ink" : "text-ink-2 hover:text-ink",
+              isActive(item.href) ? "text-white" : "text-white/65 hover:text-white",
             ]}
           >
             {item.label}
             <span
-              class:list={["mt-1 block h-px w-full", isActive(item.href) ? "bg-baize" : "bg-transparent"]}
+              class:list={["mt-1 block h-px w-full", isActive(item.href) ? "bg-leaf" : "bg-transparent"]}
               aria-hidden="true"
             />
-
           </a>
         ))
       }
-      <a
-        href={whatsapp.getUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary ml-4 min-h-10 px-4 text-sm"
-      >
+      <a href={whatsapp.getUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-leaf ml-4 min-h-10 px-4 text-sm">
         Konsultasi via WhatsApp
       </a>
     </div>
@@ -53,7 +47,7 @@ function isActive(href: string): boolean {
     <button
       id="mobile-menu-btn"
       type="button"
-      class="-mr-2 flex h-10 w-10 items-center justify-center rounded-md text-ink md:hidden"
+      class="-mr-2 flex h-10 w-10 items-center justify-center rounded-md text-white md:hidden"
       aria-label="Buka menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -63,28 +57,20 @@ function isActive(href: string): boolean {
     </button>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-line bg-paper md:hidden">
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-night md:hidden">
     <div class="wrap flex flex-col py-4">
       {
         navigation.items.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? "page" : undefined}
-            class:list={[
-              "py-3 text-base",
-              isActive(item.href) ? "text-ink" : "text-ink-2",
-            ]}
+            class:list={["py-3 text-base", isActive(item.href) ? "text-white" : "text-white/65"]}
           >
             {item.label}
           </a>
         ))
       }
-      <a
-        href={whatsapp.getUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary mt-4 w-full"
-      >
+      <a href={whatsapp.getUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-leaf mt-4 w-full">
         Konsultasi via WhatsApp
       </a>
     </div>

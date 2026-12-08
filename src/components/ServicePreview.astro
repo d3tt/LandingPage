@@ -3,17 +3,17 @@ import { homeServicePreview, services, whatsapp } from "../data/site";
 import ServiceIcon from "./ServiceIcon.astro";
 ---
 
-<section class="border-t border-line bg-sheet py-20 lg:py-28">
+<section class="on-baize bg-night-2 py-20 text-white lg:py-28">
   <div class="wrap">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="max-w-2xl">
-        <h2 class="text-[2.25rem] leading-tight text-ink lg:text-[3rem]">Bidang layanan</h2>
-        <p class="mt-4 text-ink-2">
+        <h2 class="text-[2.25rem] leading-tight lg:text-[3rem]">Bidang layanan</h2>
+        <p class="mt-4 text-white/65">
           Layanan hukum untuk individu dan perusahaan, disesuaikan dengan kebutuhan serta
           kompleksitas setiap perkara.
         </p>
       </div>
-      <a href="/layanan" class="text-link shrink-0 text-[0.9375rem]">Lihat semua {services.length} layanan</a>
+      <a href="/layanan" class="text-link shrink-0 text-[0.9375rem] !text-leaf">Lihat semua {services.length} layanan</a>
     </div>
 
     <ul class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -24,14 +24,14 @@ import ServiceIcon from "./ServiceIcon.astro";
               href={whatsapp.getUrl(s.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex h-full flex-col rounded-xl border border-line bg-paper p-6 transition-colors hover:border-baize/40 hover:bg-white"
+              class="group flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-leaf/40 hover:bg-white/[0.07]"
             >
-              <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-baize-soft text-baize transition-colors group-hover:bg-baize group-hover:text-white">
+              <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-leaf/10 text-leaf transition-colors group-hover:bg-leaf group-hover:text-night">
                 <ServiceIcon id={s.id} />
               </span>
-              <h3 class="mt-5 text-[1.5rem] text-ink">{s.title}</h3>
-              <p class="mt-2 flex-1 text-[0.9375rem] text-ink-2">{s.description}</p>
-              <span class="mt-5 text-sm font-medium text-baize">Konsultasikan via WhatsApp</span>
+              <h3 class="mt-5 text-[1.5rem] text-white">{s.title}</h3>
+              <p class="mt-2 flex-1 text-[0.9375rem] text-white/65">{s.description}</p>
+              <span class="mt-5 text-sm font-medium text-leaf">Konsultasikan via WhatsApp</span>
             </a>
           </li>
         ))

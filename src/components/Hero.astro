@@ -1,38 +1,51 @@
 ---
 import { lawyer, whatsapp } from "../data/site";
-import Portrait from "./Portrait.astro";
+import { findPortrait } from "../lib/images";
 import SocialLinks from "./SocialLinks.astro";
+
+const photo = findPortrait();
 ---
 
-<section class="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-16">
-  <div class="wrap grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-    <div class="enter max-w-xl">
-      <p class="inline-flex items-center gap-2 rounded-full border border-baize/20 bg-baize-soft px-3 py-1 text-sm text-baize">
-        <span class="h-1.5 w-1.5 rounded-full bg-baize" aria-hidden="true"></span>
+<section class="on-baize relative overflow-hidden bg-night text-white">
+  <div class="wrap grid grid-cols-1 items-end gap-4 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+    <div class="enter max-w-xl pb-4 pt-14 sm:pt-20 lg:self-center lg:py-28">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/80">
+        <span class="h-1.5 w-1.5 rounded-full bg-leaf" aria-hidden="true"></span>
         Dosen, advokat, dan mediator bersertifikat
       </p>
-      <h1 class="mt-6 text-[2.75rem] leading-[1.04] tracking-[-0.015em] text-ink sm:text-[3.5rem] lg:text-[4.25rem]">
+      <h1 class="mt-6 text-[2.75rem] leading-[1.04] tracking-[-0.015em] sm:text-[3.5rem] lg:text-[4.25rem]">
         Pendampingan hukum yang terukur dan berorientasi pada penyelesaian
       </h1>
-      <p class="mt-6 max-w-lg text-lg text-ink-2">
+      <p class="mt-6 max-w-lg text-lg text-white/70">
         Konsultasi dan pendampingan untuk persoalan pidana, perdata, bisnis, keluarga, waris, hingga
         mediasi. Ceritakan situasinya, kita cari langkah yang tepat.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href={whatsapp.getUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <a href={whatsapp.getUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-leaf">
           Konsultasi via WhatsApp
         </a>
-        <a href="/layanan" class="btn btn-quiet">Lihat layanan</a>
+        <a href="/layanan" class="btn btn-on-baize">Lihat layanan</a>
       </div>
-      <SocialLinks class="mt-10" showHandle={false} />
+      <SocialLinks class="mt-10" tone="light" showHandle={false} />
     </div>
 
-    <div class="enter-2 relative mx-auto w-full max-w-md lg:max-w-none">
-      <div class="absolute -right-4 -top-4 h-full w-full rounded-2xl border border-baize/25 sm:-right-6 sm:-top-6" aria-hidden="true"></div>
-      <Portrait class="relative shadow-[0_24px_48px_-24px_rgb(20_51_39/0.45)]" eager />
-      <div class="absolute -bottom-6 left-4 right-4 rounded-xl bg-sheet p-4 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:-left-8 sm:right-auto sm:min-w-[18rem] sm:p-5">
-        <p class="font-heading text-[1.625rem] leading-none text-ink">{lawyer.name}</p>
-        <p class="mt-2 text-sm text-ink-3">{lawyer.credentials}</p>
+    <div class="enter-2 relative mx-auto w-full max-w-[26rem] lg:max-w-[34rem]">
+      {
+        photo && (
+          <img
+            src={photo}
+            alt={`Foto ${lawyer.fullName}`}
+            width="1000"
+            height="1417"
+            class="fade-photo block h-auto w-full"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+      <div class="absolute bottom-8 left-0 rounded-xl border border-white/10 bg-night-2/90 px-5 py-4 backdrop-blur sm:-left-6 sm:bottom-16">
+        <p class="font-heading text-[1.625rem] leading-none">{lawyer.name}</p>
+        <p class="mt-2 text-sm text-white/60">{lawyer.credentials}</p>
       </div>
     </div>
   </div>
