@@ -42,12 +42,18 @@ export const whatsapp = {
   baseUrl: `https://wa.me/${lawyer.whatsappNumber}`,
   url: `https://wa.me/${lawyer.whatsappNumber}`,
   defaultMessage:
-    "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum.",
+    "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum.",
   getUrl(message?: string): string {
     const msg = message || whatsapp.defaultMessage;
     return `${whatsapp.baseUrl}?text=${encodeURIComponent(msg)}`;
   },
 } as const;
+
+export const socials = [
+  { id: "instagram", label: "Instagram", handle: "@amellaw1", url: "https://www.instagram.com/amellaw1" },
+  { id: "tiktok", label: "TikTok", handle: "@amellaw.sh.mh.c.med", url: "https://www.tiktok.com/@amellaw.sh.mh.c.med" },
+  { id: "facebook", label: "Facebook", handle: "Amellaw", url: "https://www.facebook.com/248718512389017" },
+] as const;
 
 export const navigation = {
   home: "/",
@@ -76,7 +82,7 @@ export const services: Service[] = [
     description:
       "Konsultasi dan pendampingan dalam persoalan hukum pidana sesuai kebutuhan perkara.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum pidana.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum pidana.",
   },
   {
     id: "perdata",
@@ -85,7 +91,7 @@ export const services: Service[] = [
     description:
       "Pendampingan dalam sengketa dan persoalan hukum yang berkaitan dengan hubungan keperdataan.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum perdata.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum perdata.",
   },
   {
     id: "bisnis",
@@ -94,7 +100,7 @@ export const services: Service[] = [
     description:
       "Pendampingan hukum untuk kebutuhan dan persoalan dalam aktivitas bisnis.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum bisnis.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum bisnis.",
   },
   {
     id: "parpol",
@@ -103,7 +109,7 @@ export const services: Service[] = [
     description:
       "Konsultasi dan pendampingan hukum terkait persoalan kegiatan dan organisasi partai politik.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum partai politik.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum partai politik.",
   },
   {
     id: "perceraian",
@@ -112,7 +118,7 @@ export const services: Service[] = [
     description:
       "Pendampingan dan konsultasi terkait proses serta persoalan hukum keluarga.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan perceraian.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan perceraian.",
   },
   {
     id: "waris",
@@ -121,7 +127,7 @@ export const services: Service[] = [
     description:
       "Pendampingan dalam persoalan pembagian, hak, dan sengketa waris.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan waris.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan waris.",
   },
   {
     id: "gono-gini",
@@ -130,7 +136,7 @@ export const services: Service[] = [
     description:
       "Pendampingan hukum dalam persoalan pembagian harta bersama sesuai ketentuan yang berlaku.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan gono-gini.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan gono-gini.",
   },
   {
     id: "tipikor",
@@ -139,7 +145,7 @@ export const services: Service[] = [
     description:
       "Konsultasi dan pendampingan dalam persoalan tindak pidana korupsi.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan tipikor.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan tipikor.",
   },
   {
     id: "lainnya",
@@ -148,7 +154,7 @@ export const services: Service[] = [
     description:
       "Persoalan hukum lain yang memerlukan konsultasi dan pendampingan profesional.",
     whatsappMessage:
-      "Halo Pak Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum.",
+      "Halo Imeldalius, saya ingin berkonsultasi mengenai persoalan hukum.",
   },
 ];
 

@@ -1,25 +1,39 @@
 ---
-import { lawyer } from "../data/site";
-import IssuePicker from "./IssuePicker.astro";
+import { lawyer, whatsapp } from "../data/site";
+import Portrait from "./Portrait.astro";
+import SocialLinks from "./SocialLinks.astro";
 ---
 
-<section class="pb-16 pt-10 sm:pt-16 lg:pb-24 lg:pt-20">
-  <div class="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-16">
+<section class="relative overflow-hidden pb-20 pt-10 sm:pt-14 lg:pb-28 lg:pt-16">
+  <div class="wrap grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
     <div class="enter max-w-xl">
-      <h1 class="text-[2.5rem] leading-[1.08] tracking-[-0.01em] text-ink sm:text-[3.25rem] lg:text-[3.75rem]">
+      <p class="inline-flex items-center gap-2 rounded-full border border-baize/20 bg-baize-soft px-3 py-1 text-sm text-baize">
+        <span class="h-1.5 w-1.5 rounded-full bg-baize" aria-hidden="true"></span>
+        Dosen, advokat, dan mediator bersertifikat
+      </p>
+      <h1 class="mt-6 text-[2.75rem] leading-[1.04] tracking-[-0.015em] text-ink sm:text-[3.5rem] lg:text-[4.25rem]">
         Pendampingan hukum yang terukur dan berorientasi pada penyelesaian
       </h1>
-      <p class="mt-6 text-lg text-ink-2">
-        {lawyer.fullName}. {lawyer.rolesShort.charAt(0).toUpperCase() + lawyer.rolesShort.slice(1)}.
+      <p class="mt-6 max-w-lg text-lg text-ink-2">
+        Konsultasi dan pendampingan untuk persoalan pidana, perdata, bisnis, keluarga, waris, hingga
+        mediasi. Ceritakan situasinya, kita cari langkah yang tepat.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href={whatsapp.getUrl()} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Konsultasi via WhatsApp
+        </a>
         <a href="/layanan" class="btn btn-quiet">Lihat layanan</a>
-        <a href="/tentang" class="text-link text-[0.9375rem]">Profil lengkap</a>
       </div>
+      <SocialLinks class="mt-10" showHandle={false} />
     </div>
 
-    <div class="enter-2">
-      <IssuePicker headingLevel="h2" />
+    <div class="enter-2 relative mx-auto w-full max-w-md lg:max-w-none">
+      <div class="absolute -right-4 -top-4 h-full w-full rounded-2xl border border-baize/25 sm:-right-6 sm:-top-6" aria-hidden="true"></div>
+      <Portrait class="relative shadow-[0_24px_48px_-24px_rgb(20_51_39/0.45)]" eager />
+      <div class="absolute -bottom-6 left-4 right-4 rounded-xl bg-sheet p-4 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:-left-8 sm:right-auto sm:min-w-[18rem] sm:p-5">
+        <p class="font-heading text-[1.625rem] leading-none text-ink">{lawyer.name}</p>
+        <p class="mt-2 text-sm text-ink-3">{lawyer.credentials}</p>
+      </div>
     </div>
   </div>
 </section>

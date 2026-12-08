@@ -1,6 +1,6 @@
 ---
-// Foto profil. Jika public/images/profile/portrait.(webp|jpg|png) belum ada,
-// tampil sebagai papan nama sampai fotonya ditambahkan.
+// Foto profil. Ambil otomatis dari public/images/profile/ (nama file bebas).
+// Selama foto belum ada, tampil panel hijau dengan ikon timbangan.
 import { findPortrait } from "../lib/images";
 import { lawyer } from "../data/site";
 
@@ -13,23 +13,25 @@ const { class: className = "", eager = false } = Astro.props;
 const src = findPortrait();
 ---
 
-<div class:list={["relative aspect-[4/5] overflow-hidden rounded-2xl", className]}>
+<div class:list={["relative aspect-[4/5] overflow-hidden rounded-2xl bg-baize", className]}>
   {
     src ? (
       <img
         src={src}
         alt={`Foto ${lawyer.fullName}`}
-        class="h-full w-full object-cover"
+        class="h-full w-full object-cover object-top"
         loading={eager ? "eager" : "lazy"}
         decoding="async"
       />
     ) : (
-      <div class="flex h-full w-full flex-col justify-end bg-baize-soft p-6 sm:p-8">
-        <div class="border-t border-baize/25 pt-4">
-          <p class="font-heading text-[2.5rem] leading-none text-baize-deep">{lawyer.name}</p>
-          <p class="mt-2 text-sm text-baize/80">{lawyer.credentials}</p>
-          <p class="mt-1 text-sm text-baize/60">{lawyer.rolesShort}</p>
-        </div>
+      <div class="flex h-full w-full items-center justify-center text-white/15">
+        <svg width="45%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+          <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+          <path d="M7 21h10" />
+          <path d="M12 3v18" />
+          <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+        </svg>
       </div>
     )
   }

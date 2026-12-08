@@ -1,5 +1,6 @@
 ---
 import { profile, contact, navigation, whatsapp } from "../data/site";
+import SocialLinks from "./SocialLinks.astro";
 ---
 
 <footer class="border-t border-line bg-paper">
@@ -8,6 +9,7 @@ import { profile, contact, navigation, whatsapp } from "../data/site";
       <a href={navigation.home} class="font-heading text-2xl text-ink">{profile.name}</a>
       <p class="mt-1 text-sm text-ink-3">{profile.credentials}</p>
       <p class="mt-4 text-sm text-ink-2">{profile.rolesShort}</p>
+      <SocialLinks class="mt-6" />
     </div>
 
     <nav aria-label="Navigasi footer">

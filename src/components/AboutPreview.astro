@@ -1,18 +1,20 @@
 ---
 import { lawyer } from "../data/site";
-import Portrait from "./Portrait.astro";
 ---
 
 <section class="py-20 lg:py-28">
-  <div class="wrap grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
-    <Portrait class="w-full max-w-sm" />
-    <div class="max-w-xl">
-      <h2 class="text-[2rem] leading-tight text-ink lg:text-[2.5rem]">{lawyer.name}</h2>
-      <p class="mt-1 text-ink-3">{lawyer.credentials}</p>
-      <p class="mt-6 text-lg text-ink-2">
+  <div class="wrap grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20">
+    <div>
+      <h2 class="text-[2.25rem] leading-tight text-ink lg:text-[3rem]">Tentang {lawyer.name}</h2>
+      <p class="mt-2 text-ink-3">{lawyer.credentials}</p>
+    </div>
+    <div>
+      <p class="font-heading text-[1.5rem] leading-snug text-ink lg:text-[1.75rem]">
+        Setiap persoalan hukum ditangani berdasarkan fakta, kebutuhan, dan ketentuan yang berlaku.
+      </p>
+      <p class="mt-5 text-lg text-ink-2">
         Imeldalius adalah seorang dosen, lawyer/advokat, dan mediator yang menjalankan praktik hukum
-        dengan pendekatan profesional dan terukur. Setiap persoalan hukum ditangani berdasarkan fakta,
-        kebutuhan, dan ketentuan yang berlaku.
+        dengan pendekatan profesional dan terukur.
       </p>
       <a href="/tentang" class="btn btn-quiet mt-8">Baca profil lengkap</a>
     </div>

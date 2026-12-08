@@ -1,5 +1,6 @@
 ---
 import { whatsapp, contact } from "../data/site";
+import SocialLinks from "./SocialLinks.astro";
 
 interface Props {
   title?: string;
@@ -34,6 +35,7 @@ const phoneDisplay = contact.phone.replace(/^(\d{4})(\d{4})(\d+)$/, "$1 $2 $3");
         <dt class="text-white/60">Email</dt>
         <dd class="break-all text-white/90">{contact.email}</dd>
       </dl>
+      <SocialLinks tone="light" />
     </div>
   </div>
 </section>

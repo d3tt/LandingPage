@@ -1,21 +1,24 @@
 ---
 import { services, whatsapp } from "../data/site";
+import ServiceIcon from "./ServiceIcon.astro";
 ---
 
-<ul class="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {
     services.map((s) => (
-      <li id={s.id} class="flex scroll-mt-24 flex-col gap-2 border-t border-line py-6">
-        <h3 class="text-[1.5rem] text-ink">{s.title}</h3>
-        <p class="text-[0.9375rem] text-ink-2">{s.description}</p>
+      <li id={s.id} class="scroll-mt-24">
         <a
           href={whatsapp.getUrl(s.whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-link mt-2 self-start text-sm"
-          aria-label={`Diskusikan persoalan ${s.title} via WhatsApp`}
+          class="group flex h-full flex-col rounded-xl border border-line bg-paper p-6 transition-colors hover:border-baize/40 hover:bg-white"
         >
-          Diskusikan via WhatsApp
+          <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-baize-soft text-baize transition-colors group-hover:bg-baize group-hover:text-white">
+            <ServiceIcon id={s.id} />
+          </span>
+          <h3 class="mt-5 text-[1.5rem] text-ink">{s.title}</h3>
+          <p class="mt-2 flex-1 text-[0.9375rem] text-ink-2">{s.description}</p>
+          <span class="mt-5 text-sm font-medium text-baize">Diskusikan via WhatsApp</span>
         </a>
       </li>
     ))
