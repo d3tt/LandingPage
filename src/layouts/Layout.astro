@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { seo, lawyer } from "../data/site";
+import { seo, lawyer, office } from "../data/site";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppFloat from "../components/WhatsAppFloat.astro";
@@ -67,6 +67,14 @@ const currentPath = Astro.url.pathname;
         description: description,
         telephone: `+${lawyer.whatsappNumber}`,
         email: lawyer.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Jl. Lintas Selatan RT 002 RW 001, Desa Aur Cina",
+          addressLocality: "Batang Cenaku",
+          addressRegion: "Riau",
+          addressCountry: "ID",
+        },
+        hasMap: office.mapsUrl,
         url: Astro.site || "",
         knowsAbout: [
           "Hukum Pidana",

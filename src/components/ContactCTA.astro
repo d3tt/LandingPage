@@ -1,5 +1,5 @@
 ---
-import { whatsapp, contact } from "../data/site";
+import { whatsapp, contact, office } from "../data/site";
 import SocialLinks from "./SocialLinks.astro";
 
 interface Props {
@@ -34,6 +34,10 @@ const phoneDisplay = contact.phone.replace(/^(\d{4})(\d{4})(\d+)$/, "$1 $2 $3");
         <dd class="text-white/90">{phoneDisplay}</dd>
         <dt class="text-white/60">Email</dt>
         <dd class="break-all text-white/90">{contact.email}</dd>
+        <dt class="text-white/60">Alamat</dt>
+        <dd class="max-w-xs text-white/90">
+          <a href={office.mapsUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">{office.address}</a>
+        </dd>
       </dl>
       <SocialLinks tone="light" />
     </div>

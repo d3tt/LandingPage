@@ -51,8 +51,8 @@ export const whatsapp = {
 
 export const office = {
   // Tulis alamat lengkap kantor di sini agar tampil di footer
-  address: "",
-  mapsUrl: "https://maps.app.goo.gl/vEN32cNtiLZGh3NU7",
+  address: "Jl. Lintas Selatan RT 002 RW 001, Desa Aur Cina, Kec. Batang Cenaku, Kabupaten Indragiri Hulu, Riau",
+  mapsUrl: "https://maps.app.goo.gl/VtWUKn4Lsaa7BfB59",
 } as const;
 
 export const socials = [
